@@ -2,7 +2,7 @@
 
 Source code for [rikvoorhaar.com](https://rikvoorhaar.com).
 
-**Stack:** [Astro](https://astro.build) 7.4 + [Tailwind CSS](https://tailwindcss.com) 4, hosted on [Cloudflare Pages](https://pages.cloudflare.com).
+**Stack:** [Astro](https://astro.build) + [Tailwind CSS](https://tailwindcss.com), hosted on [Cloudflare Pages](https://pages.cloudflare.com).
 
 ## Local development
 
@@ -52,16 +52,13 @@ teaser: 'my-teaser.png'
 | `categories` | string[] | Lowercase, kebab-case strings. Used for related-posts scoring and category chips. |
 | `excerpt`    | string   | One sentence displayed in post cards. Rendered with `line-clamp-3`.               |
 | `teaser`     | string   | Image filename used as the card thumbnail and OG image. See below.                |
-| `draft`      | boolean  | Optional (defaults to `false`). Set `true` to hide from production builds.        |
 
 ### Images
 
-**Teaser images** must be placed in **two** locations:
-
-1. `src/assets/teasers/` — processed by `astro:assets` for optimized WebP output.
-2. `static/blog/teasers/original/` — fallback for non-raster images (e.g. SVGs).
-
-Raster formats (png, jpg, webp) go through `astro:assets`; SVGs stay in `static/` only.
+**Teaser images:** Place raster images (PNG, JPG, WebP) in `src/assets/teasers/`,
+where `astro:assets` optimizes them. Place SVGs in `static/blog/teasers/original/`
+instead. The latter also serves as a fallback for images not found in
+`src/assets/teasers/`.
 
 **In-post images:** Place raster images in `src/assets/blog/<post-slug>/` — they are processed by `astro:assets` for responsive WebP output. SVGs go in `static/blog/<post-slug>/`.
 
