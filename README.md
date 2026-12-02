@@ -6,8 +6,7 @@ Source code for [rikvoorhaar.com](https://rikvoorhaar.com).
 
 ## Local development
 
-Install Bun 1.4.5 and Node.js 22.23.4 or newer. Bun manages dependencies and
-runs Astro; other Node-based tools may still require Node.js.
+Install Bun 1.4.5. Bun manages dependencies and runs Astro and the project tools.
 
 ```bash
 bun install --frozen-lockfile
@@ -64,4 +63,4 @@ instead. The latter also serves as a fallback for images not found in
 
 ### Preview and deploy
 
-Run `bun run dev` to preview locally. Cloudflare Pages auto-deploys on every push to the production branch. Configure its build command as `bun run build`, with Bun 1.4.5 and a compatible Node.js version available.
+Run `bun run dev` to preview locally. Cloudflare Pages auto-deploys on every push to the production branch. Configure its build command as `bun run build`, with Bun 1.4.5 available.

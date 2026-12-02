@@ -1,8 +1,7 @@
 # Agent instructions — blog
 
 Astro 7.4 static site (MDX posts, Tailwind 4, no UI framework). Package manager is
-**Bun** (`bun.lock` is the lockfile); Astro runs on Bun, while other tools may
-still require Node.js.
+**Bun** (`bun.lock` is the lockfile); Astro and project tools run on Bun.
 
 ## Commands
 
