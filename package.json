@@ -7,9 +7,9 @@
 		"node": ">=22.23.4"
 	},
 	"scripts": {
-		"dev": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview",
+		"dev": "bun --bun astro dev",
+		"build": "bun --bun astro build",
+		"preview": "bun --bun astro preview",
 		"prepare": "husky",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write ."

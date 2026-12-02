@@ -6,8 +6,8 @@ Source code for [rikvoorhaar.com](https://rikvoorhaar.com).
 
 ## Local development
 
-Install Bun 1.4.5 and Node.js 22.23.4 or newer. Bun manages dependencies and runs
-scripts; Astro and the other Node-based tools still use Node.js.
+Install Bun 1.4.5 and Node.js 22.23.4 or newer. Bun manages dependencies and
+runs Astro; other Node-based tools may still require Node.js.
 
 ```bash
 bun install --frozen-lockfile
