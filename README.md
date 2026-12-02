@@ -2,23 +2,26 @@
 
 Source code for [rikvoorhaar.com](https://rikvoorhaar.com).
 
-**Stack:** [Astro](https://astro.build) 6.4 + [Tailwind CSS](https://tailwindcss.com) 4, hosted on [Cloudflare Pages](https://pages.cloudflare.com).
+**Stack:** [Astro](https://astro.build) 7.4 + [Tailwind CSS](https://tailwindcss.com) 4, hosted on [Cloudflare Pages](https://pages.cloudflare.com).
 
 ## Local development
 
+Install Bun 1.4.5 and Node.js 22.23.4 or newer. Bun manages dependencies and runs
+scripts; Astro and the other Node-based tools still use Node.js.
+
 ```bash
-npm install
-npm run dev         # → http://localhost:4321
+bun install --frozen-lockfile
+bun run dev         # → http://localhost:4321
 ```
 
 Other commands:
 
 | Command           | Description                                 |
 | ----------------- | ------------------------------------------- |
-| `npm run build`   | Production build (static output to `dist/`) |
-| `npm run preview` | Preview the production build locally        |
-| `npm run lint`    | Prettier + ESLint                           |
-| `npm run format`  | Auto-format with Prettier                   |
+| `bun run build`   | Production build (static output to `dist/`) |
+| `bun run preview` | Preview the production build locally        |
+| `bun run lint`    | Prettier + ESLint                           |
+| `bun run format`  | Auto-format with Prettier                   |
 
 ## Adding a blog post
 
@@ -64,4 +67,4 @@ Raster formats (png, jpg, webp) go through `astro:assets`; SVGs stay in `static/
 
 ### Preview and deploy
 
-Run `npm run dev` to preview locally. Cloudflare Pages auto-deploys on every push to the production branch.
+Run `bun run dev` to preview locally. Cloudflare Pages auto-deploys on every push to the production branch. Configure its build command as `bun run build`, with Bun 1.4.5 and a compatible Node.js version available.
