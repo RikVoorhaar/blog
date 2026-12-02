@@ -1,16 +1,16 @@
 # Agent instructions — blog
 
 Astro 7.4 static site (MDX posts, Tailwind 4, no UI framework). Package manager is
-**npm** (`package-lock.json` is the lockfile).
+**Bun** (`bun.lock` is the lockfile); Astro and project tools run on Bun.
 
 ## Commands
 
 ```sh
-npm run dev      # astro dev, http://localhost:4321
-npm run build    # astro build — must stay green
-npm run preview
-npm run lint     # prettier --check + eslint
-npm run format
+bun run dev      # astro dev, http://localhost:4321
+bun run build    # astro build — must stay green
+bun run preview
+bun run lint     # prettier --check + eslint
+bun run format
 ```
 
 ## Layout of the thing

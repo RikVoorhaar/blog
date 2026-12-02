@@ -2,16 +2,14 @@
 	"name": "new-website2",
 	"version": "0.0.1",
 	"private": true,
-	"engines": {
-		"node": ">=22.23.4"
-	},
+	"packageManager": "bun@1.4.5",
 	"scripts": {
-		"dev": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview",
-		"prepare": "husky",
-		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
+		"dev": "bun --bun astro dev",
+		"build": "bun --bun astro build",
+		"preview": "bun --bun astro preview",
+		"prepare": "bun --bun husky",
+		"lint": "bun --bun prettier --check . && bun --bun eslint .",
+		"format": "bun --bun prettier --write ."
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -38,8 +36,8 @@
 		"typescript": "^5.9.3"
 	},
 	"lint-staged": {
-		"*.{js,ts,cjs,mjs,jsx,tsx,json,md,mdx,css,html,yml,yaml}": "prettier --write",
-		"*.{js,ts,cjs,mjs,jsx,tsx}": "eslint --fix"
+		"*.{js,ts,cjs,mjs,jsx,tsx,json,md,mdx,css,html,yml,yaml}": "bun --bun prettier --write",
+		"*.{js,ts,cjs,mjs,jsx,tsx}": "bun --bun eslint --fix"
 	},
 	"type": "module",
 	"dependencies": {

@@ -6,19 +6,21 @@ Source code for [rikvoorhaar.com](https://rikvoorhaar.com).
 
 ## Local development
 
+Install Bun 1.4.5. Bun manages dependencies and runs Astro and the project tools.
+
 ```bash
-npm install
-npm run dev         # → http://localhost:4321
+bun install --frozen-lockfile
+bun run dev         # → http://localhost:4321
 ```
 
 Other commands:
 
 | Command           | Description                                 |
 | ----------------- | ------------------------------------------- |
-| `npm run build`   | Production build (static output to `dist/`) |
-| `npm run preview` | Preview the production build locally        |
-| `npm run lint`    | Prettier + ESLint                           |
-| `npm run format`  | Auto-format with Prettier                   |
+| `bun run build`   | Production build (static output to `dist/`) |
+| `bun run preview` | Preview the production build locally        |
+| `bun run lint`    | Prettier + ESLint                           |
+| `bun run format`  | Auto-format with Prettier                   |
 
 ## Adding a blog post
 
@@ -61,4 +63,4 @@ instead. The latter also serves as a fallback for images not found in
 
 ### Preview and deploy
 
-Run `npm run dev` to preview locally. Cloudflare Pages auto-deploys on every push to the production branch.
+Run `bun run dev` to preview locally. Cloudflare Pages auto-deploys on every push to the production branch. Configure its build command as `bun run build`, with Bun 1.4.5 available.
