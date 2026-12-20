@@ -57,7 +57,7 @@ const navLinks = [
 		<!-- Open Graph -->
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:type" content={ogType} />
-		<meta property="og:url" content={canonicalUrl} />
+		{!noindex && <meta property="og:url" content={canonicalUrl} />}
 		<meta property="og:image" content={new URL(ogImage, Astro.site).href} />
 		{description && <meta property="og:description" content={description} />}
 		<meta property="og:site_name" content="Rik Voorhaar" />
@@ -90,7 +90,7 @@ const navLinks = [
 			document.documentElement.classList.remove(theme === 'dark' ? 'light' : 'dark');
 		</script>
 
-		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
 
 		<slot name="head" />
 	</head>
