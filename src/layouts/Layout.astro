@@ -29,7 +29,7 @@ const navLinks = [
 
 // Separate site (not part of this Astro build); marked as external wherever it is linked.
 const recipesUrl = 'https://recipes.rikvoorhaar.com';
-const recipesTitle = 'My recipes — opens recipes.rikvoorhaar.com, a separate website';
+const recipesTitle = 'recipes.rikvoorhaar.com';
 ---
 
 <html lang="en">
@@ -97,6 +97,7 @@ const recipesTitle = 'My recipes — opens recipes.rikvoorhaar.com, a separate w
 				<!-- Brand -->
 				<a
 					href="/"
+					aria-label="Rik Voorhaar"
 					class="font-extrabold text-lg tracking-tight whitespace-nowrap transition-colors duration-150 flex-shrink-0"
 					style="color: var(--text-accent);"
 				>
@@ -181,7 +182,10 @@ const recipesTitle = 'My recipes — opens recipes.rikvoorhaar.com, a separate w
 					}
 					fit();
 					new ResizeObserver(fit).observe(row);
-					if (document.fonts) document.fonts.ready.then(fit);
+					if (document.fonts) {
+						document.fonts.ready.then(fit);
+						document.fonts.addEventListener('loadingdone', fit);
+					}
 				})();
 			</script>
 		</header>
