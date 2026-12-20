@@ -8,12 +8,19 @@ interface Props {
 	ogType?: string;
 	date?: string;
 	categories?: string[];
+	jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, ogImage, ogType, date, categories } = Astro.props;
+const { title, description, ogImage, ogType, date, categories, jsonLd } = Astro.props;
 ---
 
-<Layout title={title} description={description} ogImage={ogImage} ogType={ogType}>
+<Layout
+	title={title}
+	description={description}
+	ogImage={ogImage}
+	ogType={ogType}
+	jsonLd={jsonLd}
+>
 	<div class="max-w-4xl mx-auto w-full p-4 sm:p-8">
 		<article class="prose max-w-none prose-headings:scroll-mt-20">
 			<h1
