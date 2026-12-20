@@ -2,6 +2,7 @@
 import '../styles/app.css';
 import 'katex/dist/katex.min.css';
 import DarkMode from '../components/DarkMode.astro';
+import ExternalLinkIcon from '../components/ExternalLinkIcon.astro';
 
 // Preload the heading font weight to minimize CLS on first paint
 import headingFontWoff2 from '@fontsource/raleway/files/raleway-latin-700-normal.woff2?url';
@@ -41,6 +42,10 @@ const navLinks = [
 	{ href: '/cv', label: 'CV' },
 	{ href: '/contact', label: 'Contact' },
 ];
+
+// Separate site (not part of this Astro build); marked as external wherever it is linked.
+const recipesUrl = 'https://recipes.rikvoorhaar.com';
+const recipesTitle = 'recipes.rikvoorhaar.com';
 ---
 
 <html lang="en">
@@ -100,18 +105,30 @@ const navLinks = [
 			class="sticky top-0 z-40 border-b backdrop-blur-md"
 			style="background-color: color-mix(in srgb, var(--surface-raised) 85%, transparent); border-color: var(--border-subtle);"
 		>
-			<div class="max-w-6xl mx-auto flex items-center gap-4 sm:gap-6 px-4 sm:px-8 py-3">
+			<!--
+				The row degrades only when its content does not fit (see the script below):
+				first the brand shortens to "Rik", then the Recipes link drops to an icon.
+			-->
+			<div
+				id="header-row"
+				class="group max-w-6xl mx-auto flex items-center gap-4 sm:gap-6 px-4 sm:px-8 py-3 data-short-name:gap-2"
+			>
 				<!-- Brand -->
 				<a
 					href="/"
-					class="font-extrabold text-lg tracking-tight transition-colors duration-150 flex-shrink-0"
+					aria-label="Rik Voorhaar"
+					class="font-extrabold text-lg tracking-tight whitespace-nowrap transition-colors duration-150 flex-shrink-0"
 					style="color: var(--text-accent);"
 				>
-					Rik Voorhaar
+					<span class="group-data-short-name:hidden">Rik Voorhaar</span>
+					<span class="hidden group-data-short-name:inline">Rik</span>
 				</a>
 
 				<!-- Nav links -->
-				<nav class="flex items-center gap-1 sm:gap-3 ml-2" aria-label="Main navigation">
+				<nav
+					class="flex items-center gap-1 sm:gap-3 ml-2 group-data-short-name:ml-0 group-data-short-name:gap-0"
+					aria-label="Main navigation"
+				>
 					{navLinks.map((link) => {
 						const active = isActive(link.href);
 						return (
@@ -130,6 +147,37 @@ const navLinks = [
 							</a>
 						);
 					})}
+					<a
+						href={recipesUrl}
+						title={recipesTitle}
+						class="nav-link inline-flex items-center gap-1 whitespace-nowrap px-2 py-1 text-sm font-medium rounded transition-all duration-200 hover:text-(--text-accent) hover:scale-115"
+						style="color: var(--text-muted);"
+					>
+						<!-- CookingPot icon, only shown when there is no room for the label -->
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							class="hidden group-data-icon-only:inline-block"
+						>
+							<path d="M2 12h20" />
+							<path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+							<path d="M6 8v4" />
+							<path d="M10 4v4" />
+							<path d="M14 4v4" />
+							<path d="M18 8v4" />
+						</svg>
+						<span class="group-data-icon-only:sr-only">Recipes</span>
+						<span class="sr-only"> (external site)</span>
+						<ExternalLinkIcon size={11} />
+					</a>
 				</nav>
 
 				<!-- Spacer -->
@@ -138,6 +186,27 @@ const navLinks = [
 				<!-- Dark mode toggle -->
 				<DarkMode />
 			</div>
+			<script is:inline>
+				// Content-driven fallback: measure the real row instead of using a breakpoint.
+				(function () {
+					const row = document.getElementById('header-row');
+					if (!row) return;
+					const steps = ['shortName', 'iconOnly'];
+					function fit() {
+						steps.forEach((s) => delete row.dataset[s]);
+						for (const s of steps) {
+							if (row.scrollWidth <= row.clientWidth) break;
+							row.dataset[s] = '';
+						}
+					}
+					fit();
+					new ResizeObserver(fit).observe(row);
+					if (document.fonts) {
+						document.fonts.ready.then(fit);
+						document.fonts.addEventListener('loadingdone', fit);
+					}
+				})();
+			</script>
 		</header>
 
 		<!-- Main content -->
@@ -157,7 +226,7 @@ const navLinks = [
 				</p>
 
 				<!-- Nav echo -->
-				<nav class="flex gap-4 sm:ml-auto sm:mr-0" aria-label="Footer navigation">
+				<nav class="flex flex-wrap justify-center gap-4 sm:ml-auto sm:mr-0" aria-label="Footer navigation">
 					{navLinks.map((link) => (
 						<a
 							href={link.href}
@@ -167,6 +236,15 @@ const navLinks = [
 							{link.label}
 						</a>
 					))}
+					<a
+						href={recipesUrl}
+						title={recipesTitle}
+						class="inline-flex items-center gap-1 whitespace-nowrap transition-colors duration-150"
+						style="color: var(--text-muted);"
+					>
+						Recipes<span class="sr-only"> (external site)</span>
+						<ExternalLinkIcon size={11} />
+					</a>
 				</nav>
 
 				<!-- Social / links -->
