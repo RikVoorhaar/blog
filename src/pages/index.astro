@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SmallContainer from '../components/SmallContainer.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import LandingSection from '../components/landing/LandingSection.astro';
+import ExternalLinkIcon from '../components/ExternalLinkIcon.astro';
 
 const icon_size = 16;
 const stroke_width = 3;
@@ -55,7 +56,18 @@ const stroke_width = 3;
 				</svg>
 			</LandingSection>
 			I'm an enthusiastic home cook, and I'm never too tired to cook a nice meal. I don't really stick
-			to any particular cuisine, and I love experimenting with new recipes.
+			to any particular cuisine, and I love experimenting with new recipes. I keep the recipes I like
+			in
+			<a
+				class="font-semibold link-underline whitespace-nowrap"
+				style="color: var(--text-link);"
+				href="https://recipes.rikvoorhaar.com"
+				title="Opens recipes.rikvoorhaar.com, a separate website"
+				>my online cookbook<span class="sr-only"> (external site)</span>&nbsp;<ExternalLinkIcon
+					size={12}
+					class="align-baseline"
+				/></a
+			>.
 		</p>
 
 		<p class="mb-2">
