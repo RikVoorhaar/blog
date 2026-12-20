@@ -11,9 +11,25 @@ export interface Props {
 	description?: string;
 	ogImage?: string;
 	ogType?: string;
+	/** Structured data (schema.org) emitted as JSON-LD. */
+	jsonLd?: Record<string, unknown>;
+	/** Keep this page out of search results (e.g. the 404 page). */
+	noindex?: boolean;
 }
 
-const { title, description, ogImage = '/favicon.png', ogType = 'website' } = Astro.props;
+const {
+	title,
+	description,
+	ogImage = '/favicon.png',
+	ogType = 'website',
+	jsonLd,
+	noindex = false
+} = Astro.props;
+
+// Cloudflare Pages serves every page at its trailing-slash URL (and 308-redirects the bare
+// one), and the sitemap lists that form too, so it is the canonical one.
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(pathname, Astro.site).href;
 const fullTitle = `${title} — Rik Voorhaar`;
 
 function isActive(path: string) {
@@ -36,11 +52,12 @@ const navLinks = [
 		<!-- Primary meta -->
 		<title>{fullTitle}</title>
 		{description && <meta name="description" content={description} />}
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
 
 		<!-- Open Graph -->
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:type" content={ogType} />
-		<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+		{!noindex && <meta property="og:url" content={canonicalUrl} />}
 		<meta property="og:image" content={new URL(ogImage, Astro.site).href} />
 		{description && <meta property="og:description" content={description} />}
 		<meta property="og:site_name" content="Rik Voorhaar" />
@@ -72,6 +89,8 @@ const navLinks = [
 			document.documentElement.classList.add(theme);
 			document.documentElement.classList.remove(theme === 'dark' ? 'light' : 'dark');
 		</script>
+
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
 
 		<slot name="head" />
 	</head>

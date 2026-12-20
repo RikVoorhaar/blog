@@ -41,6 +41,21 @@ const relatedPosts = allPosts
 	}))
 	.sort((a, b) => b.score - a.score)
 	.map((r) => r.post);
+
+const site = Astro.site!;
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: post.data.title,
+	description: post.data.excerpt,
+	datePublished: post.data.date.toISOString(),
+	image: new URL(ogImage, site).href,
+	url: new URL(`/blog/${post.id}/`, site).href,
+	mainEntityOfPage: new URL(`/blog/${post.id}/`, site).href,
+	keywords: post.data.categories.join(', '),
+	author: { '@type': 'Person', name: 'Rik Voorhaar', url: site.href },
+	publisher: { '@type': 'Person', name: 'Rik Voorhaar', url: site.href }
+};
 ---
 
 <BlogPostLayout
@@ -54,6 +69,7 @@ const relatedPosts = allPosts
 		day: 'numeric',
 	})}
 	categories={post.data.categories}
+	jsonLd={jsonLd}
 >
 	<Content
 		components={{

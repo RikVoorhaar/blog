@@ -4,11 +4,25 @@ import SmallContainer from '../components/SmallContainer.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import LandingSection from '../components/landing/LandingSection.astro';
 
+const personJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Rik Voorhaar',
+	url: 'https://rikvoorhaar.com/',
+	jobTitle: 'Computer Vision Engineer',
+	sameAs: [
+		'https://github.com/RikVoorhaar',
+		'https://www.goodreads.com/tilpo',
+		'https://www.last.fm/user/Tilpo',
+		'https://recipes.rikvoorhaar.com/'
+	]
+};
+
 const icon_size = 16;
 const stroke_width = 3;
 ---
 
-<Layout title="Home" description="Personal website and blog of Rik Voorhaar — computer vision engineer from Copenhagen. Articles about data science, mathematics, and programming.">
+<Layout jsonLd={personJsonLd} title="Home" description="Personal website and blog of Rik Voorhaar — computer vision engineer from Copenhagen. Articles about data science, mathematics, and programming.">
 	<SmallContainer>
 		<h1
 			class="font-extrabold text-3xl mb-4 tracking-tight"
