@@ -42,8 +42,7 @@ html {
 }
 
 /* ---- Texture ----
-   Fixed layer behind the page. It fades out behind the reading column, so text that sits
-   directly on the background never competes with it. */
+   Fixed layer behind the page. Long text sits on panels or on the post sheet, never on it. */
 
 body::before {
 	content: '';
@@ -52,24 +51,22 @@ body::before {
 	z-index: -1;
 	pointer-events: none;
 	background-color: var(--texture-ink);
-	mask-image: var(--texture), var(--texture-fade, linear-gradient(#000, #000));
-	mask-size:
-		var(--texture-size) auto,
-		100% 100%;
-	mask-position:
-		50% 0,
-		0 0;
-	mask-repeat: repeat, no-repeat;
-	mask-composite: intersect;
+	mask-image: var(--texture);
+	mask-size: var(--texture-size) auto;
+	mask-position: 50% 0;
 }
-html[data-article] {
-	--texture-fade: linear-gradient(
-		90deg,
-		#000 calc(50% - 46rem),
-		transparent calc(50% - 33rem),
-		transparent calc(50% + 33rem),
-		#000 calc(50% + 46rem)
-	);
+/* Posts sit on a solid sheet, as wide as the panels on the other pages. On narrow screens
+   it fills the viewport, so there is no edge to draw. */
+.post-sheet {
+	width: 100%;
+	max-width: 60rem;
+	margin-inline: auto;
+	background: var(--surface-base);
+}
+@media (min-width: 1100px) {
+	.post-sheet {
+		border-inline: 1px solid var(--border-subtle);
+	}
 }
 
 /* ---- Shared pieces ---- */

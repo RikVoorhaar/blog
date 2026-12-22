@@ -21,6 +21,7 @@ const { title, description, ogImage, ogType, date, categories, jsonLd } = Astro.
 	ogType={ogType}
 	jsonLd={jsonLd}
 >
+	<div class="post-sheet">
 	<div class="max-w-4xl mx-auto w-full p-4 sm:p-8">
 		<article class="prose max-w-none prose-headings:scroll-mt-20">
 			<h1
@@ -44,5 +45,6 @@ const { title, description, ogImage, ogType, date, categories, jsonLd } = Astro.
 			)}
 			<slot />
 		</article>
+	</div>
 	</div>
 </Layout>
