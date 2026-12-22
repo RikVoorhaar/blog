@@ -392,3 +392,28 @@ a:hover > .teaser img {
 		transition: none;
 	}
 }
+
+/* ---- Phones: cards run edge to edge ----
+   Margins beside a card would only cost reading width, so the lattice shows between cards,
+   never next to them. */
+@media (max-width: 639.98px) {
+	.page {
+		padding-inline: 0;
+	}
+	.page > :is(.page-title, .lead),
+	.page > section:not(.panel, .cv-section) > :not(.card-grid, .solids) {
+		padding-inline: 1rem;
+	}
+	.panel,
+	.cv-section,
+	.solid,
+	.post-card,
+	.small-card {
+		padding-inline: 1rem;
+		border-inline: 0;
+		border-radius: 0;
+	}
+	.post-card {
+		padding-inline: 0;
+	}
+}
