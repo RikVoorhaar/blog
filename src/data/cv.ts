@@ -98,7 +98,7 @@ const cv: CV = {
 			employer: 'The Science Breaker',
 			image: '/cv/tsb-logo-small.svg',
 			date_start: 'June 2021',
-			date_end: 'Current',
+			date_end: 'December 2022',
 			bullets: ['Edit layperson summaries of peer-reviewed research for clarity and style.']
 		},
 		{
