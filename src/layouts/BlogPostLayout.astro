@@ -21,11 +21,11 @@ const { title, description, ogImage, ogType, date, categories, jsonLd } = Astro.
 	ogType={ogType}
 	jsonLd={jsonLd}
 >
+	<div class="post-sheet">
 	<div class="max-w-4xl mx-auto w-full p-4 sm:p-8">
 		<article class="prose max-w-none prose-headings:scroll-mt-20">
 			<h1
-				class="text-3xl font-extrabold not-prose mb-2 tracking-tight"
-				style="color: var(--text-accent);"
+				class="text-3xl font-bold not-prose mb-2 tracking-tight"
 			>
 				{title}
 			</h1>
@@ -37,12 +37,7 @@ const { title, description, ogImage, ogType, date, categories, jsonLd } = Astro.
 					{categories && categories.length > 0 && (
 						<div class="flex flex-wrap gap-2 mt-2">
 							{categories.map((cat) => (
-								<span
-									class="px-2 py-1 text-xs font-semibold uppercase tracking-wider"
-									style="background-color: var(--color-accent-900); color: var(--color-accent-300); border-radius: var(--radius-full);"
-								>
-									{cat}
-								</span>
+								<span class="tag">{cat}</span>
 							))}
 						</div>
 					)}
@@ -50,5 +45,6 @@ const { title, description, ogImage, ogType, date, categories, jsonLd } = Astro.
 			)}
 			<slot />
 		</article>
+	</div>
 	</div>
 </Layout>

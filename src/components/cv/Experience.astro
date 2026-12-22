@@ -1,6 +1,5 @@
 ---
-import Date from './Date.astro';
-import ExperienceBulletpoint from './ExperienceBulletpoint.astro';
+import More from './More.astro';
 
 export interface Props {
 	position: string;
@@ -9,23 +8,38 @@ export interface Props {
 	date_start: string;
 	date_end: string;
 	bullets: string[];
-	first?: boolean;
 }
 
-const { position, employer, image, date_start, date_end, bullets, first = false } = Astro.props;
+const { position, employer, image, date_start, date_end, bullets } = Astro.props;
+// Enough to scan; the rest is one click away.
+const shown = bullets.length <= 3 ? bullets.length : 2;
+const rest = bullets.slice(shown);
 ---
 
-<div class={`flex flex-col md:flex-row mb-6 pt-4 ${first ? '' : 'border-t'}`} style={first ? undefined : 'border-color: var(--border-subtle);'}>
-	<div class="w-20 mr-0 md:mr-6 flex-shrink-0 pb-0">
-		<img src={image} alt={employer} class="w-full mb-0 h-auto" />
+<div class="cv-item">
+	<div class="cv-head">
+		<div class="cv-logo"><img src={image} alt="" /></div>
+		<div>
+			<h3 class="cv-title">{position}</h3>
+			<p class="muted">
+				<span class="font-semibold">{employer}</span>, <span class="whitespace-nowrap"
+					>{date_start} – {date_end}</span
+				>
+			</p>
+		</div>
 	</div>
-	<div class="flex-grow">
-		<h3 class="!mt-0 text-lg font-bold" style="color: var(--text-primary);">
-			{employer}<span class="ml-4 font-normal" style="color: var(--text-muted);">{position}</span>
-		</h3>
-		<Date start={date_start} end={date_end} />
-	</div>
-</div>
-<div class="mb-4">
-{bullets.map((b) => <ExperienceBulletpoint>{b}</ExperienceBulletpoint>)}
+	<ul class="cv-bullets">
+		{bullets.slice(0, shown).map((b) => <li>{b}</li>)}
+	</ul>
+	{
+		rest.length > 0 && (
+			<More label={`${rest.length} more`}>
+				<ul class="cv-bullets">
+					{rest.map((b) => (
+						<li>{b}</li>
+					))}
+				</ul>
+			</More>
+		)
+	}
 </div>

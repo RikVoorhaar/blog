@@ -1,12 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
-import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import Layout from '../../layouts/Layout.astro';
 import PostCardGallery from '../../components/PostCardGallery.astro';
 
 const allPosts = await getCollection('blog');
 const posts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<BlogPostLayout title="Blog" description="Articles about data science, mathematics, and programming">
-	<PostCardGallery posts={posts} />
-</BlogPostLayout>
+<Layout title="Blog" description="Articles about data science, mathematics, and programming">
+	<div class="page">
+		<h1 class="page-title">Blog</h1>
+		<p class="lead muted mt-2">Articles about data science, mathematics, and programming.</p>
+		<PostCardGallery posts={posts} />
+	</div>
+</Layout>

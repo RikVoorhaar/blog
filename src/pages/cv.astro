@@ -1,104 +1,81 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import Experience from '../components/cv/Experience.astro';
 import Education from '../components/cv/Education.astro';
-import Skill from '../components/cv/Skill.astro';
-import Tool from '../components/cv/Tool.astro';
-import Publication from '../components/cv/Publication.astro';
+import Experience from '../components/cv/Experience.astro';
 import OpenSource from '../components/cv/OpenSource.astro';
+import Publication from '../components/cv/Publication.astro';
+import Section from '../components/cv/Section.astro';
+import Skill from '../components/cv/Skill.astro';
 import 'flag-icons/css/flag-icons.min.css';
 
 import cv from '../data/cv';
+
+const sections = [
+	['experience', 'Experience'],
+	['education', 'Education'],
+	['skills', 'Skills'],
+	['languages', 'Languages'],
+	['publications', 'Publications'],
+	['open-source', 'Open source'],
+	['courses', 'Courses']
+];
 ---
 
-<Layout title="CV" description="Curriculum Vitae of Rik Voorhaar — Senior Computer Vision Engineer at Johnson & Johnson MedTech, PhD in mathematics.">
-	<div class="grid grid-cols-1 place-items-center w-full px-4 py-8 sm:py-16">
-		<div
-			class="max-w-4xl w-full min-w-0 p-6 sm:p-8 rounded-xl elev-1"
-			style="background-color: var(--surface-raised); color: var(--text-primary);"
-		>
-			<h1
-				class="text-3xl font-extrabold mb-4 tracking-tight"
-				style="color: var(--text-accent);"
-			>
-				Curriculum Vitae
-			</h1>
+<Layout
+	title="CV"
+	description="Curriculum Vitae of Rik Voorhaar — Senior Computer Vision Engineer at Johnson & Johnson MedTech, PhD in mathematics."
+>
+	<div class="page">
+		<header class="panel">
+			<h1 class="page-title">Curriculum Vitae</h1>
+			<nav class="cv-nav" aria-label="CV sections">
+				{sections.map(([id, label]) => <a class="text-link" href={`#${id}`}>{label}</a>)}
+				<button type="button" class="cv-button" data-cv-expand hidden>Expand all details</button>
+			</nav>
+		</header>
 
-			<div class="prose max-w-none">
-				<SectionHeader>Work experience</SectionHeader>
+		<Section id="experience" title="Work experience">
+			{cv.experience.map((exp) => <Experience {...exp} />)}
+		</Section>
+		<Section id="education" title="Education">
+			{cv.education.map((ed) => <Education {...ed} />)}
+		</Section>
+		<Section id="skills" title="Programming skills">
+			<div class="skill-grid">
+				{cv.skills.map((s) => <Skill title={s.title} skills={s.skills} />)}
+				{cv.tools.map((t) => <Skill title={t.title} icon={t.icon} skills={t.tools} />)}
 			</div>
-			{cv.experience.map((exp, i) => (
-					<Experience
-						position={exp.position}
-						employer={exp.employer}
-						image={exp.image}
-						date_start={exp.date_start}
-						date_end={exp.date_end}
-						bullets={exp.bullets}
-						first={i === 0}
-					/>
-				))}
-
-			<div class="prose max-w-none">
-				<SectionHeader>Education</SectionHeader>
+		</Section>
+		<Section id="languages" title="Languages">
+			<div class="skill-grid">
+				{cv.languages.map((l) => <Skill {...l} />)}
 			</div>
-			{cv.education.map((ed) => (
-				<Education
-					date_start={ed.date_start}
-					date_end={ed.date_end}
-					entries={ed.entries}
-				/>
-			))}
-
-			<div class="prose max-w-none">
-				<SectionHeader>Programming skills</SectionHeader>
-			</div>
-			{cv.skills.map((sk) => (
-				<Skill title={sk.title} skills={sk.skills} />
-			))}
-			{cv.tools.map((tool) => (
-				<Tool title={tool.title} icon={tool.icon} tools={tool.tools} />
-			))}
-
-			<div class="prose max-w-none">
-				<SectionHeader>Languages</SectionHeader>
-			</div>
-			{cv.languages.map((lang) => (
-				<Skill title={lang.title} skills={lang.skills} flags={lang.flags} />
-			))}
-
-			<div class="prose max-w-none">
-				<SectionHeader>Publications</SectionHeader>
-			</div>
-			{cv.publications.map((pub) => (
-				<Publication
-					date={pub.date}
-					title={pub.title}
-					url={pub.url}
-					published={pub.published}
-					coauthors={pub.coauthors}
-					info={pub.info}
-				/>
-			))}
-
-			<div class="prose max-w-none">
-				<SectionHeader>Open source contributions</SectionHeader>
-			</div>
-			{cv.open_source.map((os) => (
-				<OpenSource title={os.title} url={os.url} info={os.info} />
-			))}
-
-			<div class="prose max-w-none">
-				<SectionHeader>Online courses</SectionHeader>
-			</div>
-			{cv.courses.map((course) => (
-				<Education
-					date_start={course.date_start}
-					date_end={course.date_end}
-					entries={course.entries}
-				/>
-			))}
-		</div>
+		</Section>
+		<Section id="publications" title="Publications">
+			{cv.publications.map((pub) => <Publication {...pub} />)}
+		</Section>
+		<Section id="open-source" title="Open source contributions">
+			{cv.open_source.map((os) => <OpenSource {...os} />)}
+		</Section>
+		<Section id="courses" title="Online courses">
+			{cv.courses.map((course) => <Education {...course} />)}
+		</Section>
 	</div>
 </Layout>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('[data-cv-expand]');
+	const details = Array.from(document.querySelectorAll<HTMLDetailsElement>('details.more'));
+	if (button && details.length) {
+		const allOpen = () => details.every((d) => d.open);
+		const label = () => {
+			button.textContent = allOpen() ? 'Collapse all details' : 'Expand all details';
+		};
+		button.hidden = false;
+		button.addEventListener('click', () => {
+			const open = !allOpen();
+			details.forEach((d) => (d.open = open));
+		});
+		details.forEach((d) => d.addEventListener('toggle', label));
+	}
+</script>
