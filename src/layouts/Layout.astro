@@ -4,13 +4,8 @@ import 'katex/dist/katex.min.css';
 import DarkMode from '../components/DarkMode.astro';
 import ExternalLinkIcon from '../components/ExternalLinkIcon.astro';
 
-import { variant } from '../lib/design';
 // Preload the heading font to minimize CLS on first paint
-import fontA from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
-import fontB from '@fontsource/zilla-slab/files/zilla-slab-latin-700-normal.woff2?url';
-import fontC from '@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2?url';
-
-const headingFontWoff2 = { a: fontA, b: fontB, c: fontC }[variant];
+import headingFontWoff2 from '@fontsource/zilla-slab/files/zilla-slab-latin-700-normal.woff2?url';
 
 export interface Props {
 	title: string;
@@ -53,7 +48,7 @@ const recipesUrl = 'https://recipes.rikvoorhaar.com';
 const recipesTitle = 'recipes.rikvoorhaar.com';
 ---
 
-<html lang="en" data-variant={variant} data-article={ogType === 'article' ? '' : undefined}>
+<html lang="en" data-article={ogType === 'article' ? '' : undefined}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="/favicon.ico" />
@@ -123,7 +118,7 @@ const recipesTitle = 'recipes.rikvoorhaar.com';
 					href="/"
 					aria-label="Rik Voorhaar"
 					class="font-bold text-lg tracking-tight whitespace-nowrap flex-shrink-0"
-					style="font-family: var(--font-heading); font-variation-settings: var(--font-heading-settings, normal); color: var(--text-accent);"
+					style="font-family: var(--font-heading); color: var(--text-accent);"
 				>
 					<span class="group-data-short-name:hidden">Rik Voorhaar</span>
 					<span class="hidden group-data-short-name:inline">Rik</span>

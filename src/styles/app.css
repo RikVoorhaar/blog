@@ -1,17 +1,15 @@
 @import 'tailwindcss';
 
 /* Self-hosted fonts (latin subset, font-display: swap built-in) */
-@import '@fontsource-variable/familjen-grotesk/wght.css';
 @import '@fontsource/zilla-slab/latin-600.css';
 @import '@fontsource/zilla-slab/latin-700.css';
-@import '@fontsource-variable/recursive/casl.css';
 @import '@fontsource/source-sans-3/latin-400.css';
 @import '@fontsource/source-sans-3/latin-600.css';
 @import '@fontsource/source-sans-3/latin-700.css';
 @import '@fontsource/jetbrains-mono/latin-400.css';
 @import '@fontsource/jetbrains-mono/latin-600.css';
 
-@import './variants.css';
+@import './theme.css';
 
 @plugin "@tailwindcss/typography";
 
@@ -31,7 +29,6 @@ h4,
 h5,
 h6 {
 	font-family: var(--font-heading);
-	font-variation-settings: var(--font-heading-settings, normal);
 }
 
 pre,
@@ -49,7 +46,7 @@ samp {
 	--radius-full: 9999px;
 }
 
-/* Colours, heading fonts and background textures live in variants.css. */
+/* Colours, heading fonts and background textures live in theme.css. */
 
 html {
 	background-color: var(--surface-base);
@@ -111,7 +108,6 @@ html.light .elev-1 {
 .prose h3,
 .prose h4 {
 	font-family: var(--font-heading);
-	font-variation-settings: var(--font-heading-settings, normal);
 }
 
 .prose h2,

@@ -2,12 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import PostCard from '../components/PostCard.astro';
-import PostFeature from '../components/PostFeature.astro';
-import PostRow from '../components/PostRow.astro';
-import Detections from '../components/landing/Detections.astro';
-import Sentence from '../components/landing/Sentence.astro';
 import Solids from '../components/landing/Solids.astro';
-import { variant } from '../lib/design';
 
 const personJsonLd = {
 	'@context': 'https://schema.org',
@@ -49,35 +44,14 @@ const posts = (await getCollection('blog')).sort(
 				<h2 class="section-title">Recent posts</h2>
 				<a href="/blog" class="text-link">All posts</a>
 			</div>
-			{variant === 'a' && posts.slice(0, 5).map((post) => <PostRow post={post} />)}
-			{
-				variant === 'b' && (
-					<div class="card-grid">
-						{posts.slice(0, 3).map((post) => (
-							<PostCard post={post} />
-						))}
-					</div>
-				)
-			}
-			{
-				variant === 'c' && (
-					<Fragment>
-						<PostFeature post={posts[0]} />
-						<div class="mt-8">
-							{posts.slice(1, 4).map((post) => (
-								<PostRow post={post} />
-							))}
-						</div>
-					</Fragment>
-				)
-			}
+			<div class="card-grid">
+				{posts.slice(0, 3).map((post) => <PostCard post={post} />)}
+			</div>
 		</section>
 
 		<section>
 			<h2 class="section-title mb-4">When I'm not working</h2>
-			{variant === 'a' && <Detections />}
-			{variant === 'b' && <Solids />}
-			{variant === 'c' && <Sentence />}
+			<Solids />
 		</section>
 
 		<section class="panel">
