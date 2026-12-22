@@ -1,0 +1,710 @@
+/* Design exploration (issue #27). Dark values are the default; `.light` overrides them.
+   Every colour a component uses comes from here. */
+
+/* ---- A: detections. Cool slate, OpenCV green, flat background ---- */
+
+html[data-variant='a'] {
+	--font-heading: 'Familjen Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+	--surface-base: #12171d;
+	--surface-raised: #181f27;
+	--surface-overlay: #222b35;
+	--surface-sunken: #0d1116;
+	--border-subtle: #28323d;
+	--border-strong: #435160;
+	--text-primary: #dfe5ea;
+	--text-muted: #98a5b1;
+	--text-accent: #86c9a4;
+	--accent-soft: #1d3329;
+	--accent-soft-ink: #a5d8bc;
+	--on-accent: #0f1a15;
+}
+html[data-variant='a'].light {
+	--surface-base: #edf1f3;
+	--surface-raised: #fafcfc;
+	--surface-overlay: #e0e7ea;
+	--surface-sunken: #e3e9ec;
+	--border-subtle: #d0dadf;
+	--border-strong: #a9b8c1;
+	--text-primary: #1b242c;
+	--text-muted: #52606c;
+	--text-accent: #1d6b47;
+	--accent-soft: #d5e9dd;
+	--accent-soft-ink: #1a5c3e;
+	--on-accent: #ffffff;
+}
+
+/* ---- B: lattice. Warm charcoal, orange PLA, organic mesh ---- */
+
+html[data-variant='b'] {
+	--font-heading: 'Zilla Slab', ui-serif, Georgia, serif;
+	--surface-base: #1b1715;
+	--surface-raised: #25201d;
+	--surface-overlay: #312a26;
+	--surface-sunken: #141110;
+	--border-subtle: #3a322d;
+	--border-strong: #5a4d44;
+	--text-primary: #e9e1da;
+	--text-muted: #ab9e94;
+	--text-accent: #eb9c5c;
+	--accent-soft: #3f2a1b;
+	--accent-soft-ink: #f0b888;
+	--on-accent: #21140a;
+	--texture: url('../assets/backgrounds/lattice.svg');
+	--texture-size: 1056px;
+	--texture-ink: rgb(236 178 130 / 0.13);
+}
+html[data-variant='b'].light {
+	--surface-base: #efebe5;
+	--surface-raised: #fbf9f6;
+	--surface-overlay: #e6e0d8;
+	--surface-sunken: #e6e0d8;
+	--border-subtle: #dad2c8;
+	--border-strong: #bcb0a2;
+	--text-primary: #2a231e;
+	--text-muted: #665a50;
+	--text-accent: #9c4310;
+	--accent-soft: #f3dcc8;
+	--accent-soft-ink: #86390e;
+	--on-accent: #ffffff;
+	--texture-ink: rgb(120 72 34 / 0.15);
+}
+
+/* ---- C: level sets. Neutral grey, muted red, contour lines ---- */
+
+html[data-variant='c'] {
+	--font-heading: 'Recursive Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-heading-settings: 'CASL' 1;
+	--surface-base: #17171a;
+	--surface-raised: #1f1f23;
+	--surface-overlay: #2a2a2f;
+	--surface-sunken: #111113;
+	--border-subtle: #323238;
+	--border-strong: #50505a;
+	--text-primary: #e4e3e6;
+	--text-muted: #a09ea6;
+	--text-accent: #e8929c;
+	--accent-soft: #3d2429;
+	--accent-soft-ink: #f0b0b7;
+	--on-accent: #241014;
+	--texture: url('../assets/backgrounds/contours.svg');
+	--texture-size: 1440px;
+	--texture-ink: rgb(214 208 222 / 0.3);
+}
+html[data-variant='c'].light {
+	--surface-base: #f1f1f2;
+	--surface-raised: #fcfcfc;
+	--surface-overlay: #e5e5e8;
+	--surface-sunken: #e6e6e9;
+	--border-subtle: #d8d8dc;
+	--border-strong: #b5b5bd;
+	--text-primary: #232226;
+	--text-muted: #5f5d66;
+	--text-accent: #a32c45;
+	--accent-soft: #f5dbe0;
+	--accent-soft-ink: #8f253b;
+	--on-accent: #ffffff;
+	--texture-ink: rgb(70 60 84 / 0.34);
+}
+
+html[data-variant] {
+	--text-link: var(--text-accent);
+	/* Quiet structural lines: quote borders, bullets, output blocks. */
+	--rule: color-mix(in srgb, var(--text-accent) 60%, var(--surface-base));
+}
+
+/* ---- Texture ----
+   Fixed layer behind the page. It fades out behind the reading column, so text that sits
+   directly on the background never competes with it. */
+
+html:is([data-variant='b'], [data-variant='c']) body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-color: var(--texture-ink);
+	mask-image: var(--texture), var(--texture-fade, linear-gradient(#000, #000));
+	mask-size:
+		var(--texture-size) auto,
+		100% 100%;
+	mask-position:
+		50% 0,
+		0 0;
+	mask-repeat: repeat, no-repeat;
+	mask-composite: intersect;
+}
+/* Open layouts: strong in the margins, a trace behind the text. */
+html[data-variant='c'] {
+	--texture-fade: linear-gradient(
+		90deg,
+		#000 calc(50% - 40rem),
+		rgb(0 0 0 / 0.3) calc(50% - 32rem),
+		rgb(0 0 0 / 0.3) calc(50% + 32rem),
+		#000 calc(50% + 40rem)
+	);
+}
+html[data-article] {
+	--texture-fade: linear-gradient(
+		90deg,
+		#000 calc(50% - 38rem),
+		transparent calc(50% - 28rem),
+		transparent calc(50% + 28rem),
+		#000 calc(50% + 38rem)
+	);
+}
+
+/* ---- Shared pieces ---- */
+
+.page {
+	width: 100%;
+	max-width: 64rem;
+	margin-inline: auto;
+	padding: 2.5rem 1rem 4rem;
+}
+.page-title {
+	font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+.section-title {
+	font-size: 1.45rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+.lead {
+	font-size: 1.15rem;
+	line-height: 1.55;
+	max-width: 38rem;
+}
+.muted {
+	color: var(--text-muted);
+}
+.text-link,
+.rich a {
+	color: var(--text-link);
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color 150ms;
+}
+.text-link:hover,
+.rich a:hover {
+	text-decoration-color: currentColor;
+}
+.tag {
+	padding: 0.1rem 0.55rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	background: var(--accent-soft);
+	color: var(--accent-soft-ink);
+	border-radius: var(--radius-full);
+}
+:focus-visible {
+	outline: 2px solid var(--text-accent);
+	outline-offset: 3px;
+}
+@media (min-width: 640px) {
+	.page {
+		padding: 4rem 2rem 6rem;
+	}
+}
+
+/* Small mark in front of section titles, one per design. */
+.section-title::before {
+	content: '';
+	flex: none;
+	width: 0.7em;
+	height: 0.7em;
+	color: var(--text-accent);
+}
+html[data-variant='a'] .section-title::before {
+	/* Opposite corners of a bounding box. */
+	background:
+		linear-gradient(currentColor, currentColor) 0 0 / 60% 2px,
+		linear-gradient(currentColor, currentColor) 0 0 / 2px 60%,
+		linear-gradient(currentColor, currentColor) 100% 100% / 60% 2px,
+		linear-gradient(currentColor, currentColor) 100% 100% / 2px 60%;
+	background-repeat: no-repeat;
+}
+html[data-variant='b'] .section-title::before {
+	background: currentColor;
+	clip-path: polygon(8% 22%, 100% 0, 66% 100%);
+}
+html[data-variant='c'] .section-title::before {
+	/* A minimum, seen from above. */
+	border: 2px solid currentColor;
+	border-radius: 58% 42% 48% 52% / 46% 56% 44% 54%;
+	background: radial-gradient(currentColor 22%, transparent 26%);
+}
+
+/* ---- Teasers: one frame for every aspect ratio ---- */
+
+.teaser {
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 3 / 2;
+	background: #f6f5f3;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+}
+.teaser img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 300ms ease;
+}
+.teaser img[src$='.svg'] {
+	object-fit: contain;
+	padding: 6%;
+}
+html.dark .teaser img {
+	filter: brightness(0.92);
+}
+a:hover > .teaser img,
+a.teaser:hover img {
+	transform: scale(1.03);
+}
+
+/* ---- Post lists ---- */
+
+.post-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.15rem 1.5rem;
+	align-items: baseline;
+	padding: 0.7rem 0;
+	border-top: 1px solid var(--border-subtle);
+}
+.post-row:hover .post-title,
+.post-card:hover .post-title,
+.post-feature:hover .post-title {
+	color: var(--text-accent);
+}
+.post-title {
+	font-family: var(--font-heading);
+	font-variation-settings: var(--font-heading-settings, normal);
+	font-weight: 700;
+	line-height: 1.25;
+	text-wrap: pretty;
+	transition: color 150ms;
+}
+.post-date {
+	color: var(--text-muted);
+	font-size: 0.85rem;
+	white-space: nowrap;
+}
+.post-row.with-thumb {
+	grid-template-columns: 6.5rem minmax(0, 1fr);
+	align-items: center;
+	gap: 0 1.1rem;
+}
+.post-row.with-thumb .teaser {
+	border-radius: var(--radius-sm);
+}
+@media (min-width: 640px) {
+	.post-row.with-thumb {
+		grid-template-columns: 8.5rem minmax(0, 1fr);
+	}
+}
+.year-group {
+	display: grid;
+	gap: 0.25rem 2rem;
+	margin-top: 2.5rem;
+}
+@media (min-width: 768px) {
+	.year-group {
+		grid-template-columns: 7rem minmax(0, 1fr);
+	}
+	.year-group > h2 {
+		position: sticky;
+		top: 5rem;
+		align-self: start;
+		padding-top: 0.8rem;
+	}
+}
+
+.card-grid {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.post-card {
+	display: flex;
+	flex-direction: column;
+	background: var(--surface-raised);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	transition: border-color 150ms;
+}
+.post-card:hover {
+	border-color: var(--border-strong);
+}
+.post-card .teaser {
+	border-width: 0 0 1px;
+	border-radius: 0;
+}
+
+.post-feature {
+	display: grid;
+	gap: 1.25rem 2.25rem;
+	align-items: center;
+}
+@media (min-width: 768px) {
+	.post-feature {
+		grid-template-columns: 1.15fr 1fr;
+	}
+}
+
+/* ---- Hobbies A: detections ---- */
+
+.detections {
+	display: grid;
+	gap: 2.25rem 1.5rem;
+	padding-top: 0.75rem;
+}
+@media (min-width: 768px) {
+	.detections {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+	.detections > * {
+		grid-column: span 2;
+	}
+	.detections > :nth-child(-n + 2) {
+		grid-column: span 3;
+	}
+}
+.detection {
+	--c: var(--text-accent);
+	position: relative;
+	padding: 1.35rem 1.1rem 1.1rem;
+	border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+	/* Bright corners over a faint box. */
+	background:
+		linear-gradient(var(--c), var(--c)) 0 0 / 18px 2px,
+		linear-gradient(var(--c), var(--c)) 0 0 / 2px 18px,
+		linear-gradient(var(--c), var(--c)) 100% 0 / 18px 2px,
+		linear-gradient(var(--c), var(--c)) 100% 0 / 2px 18px,
+		linear-gradient(var(--c), var(--c)) 0 100% / 18px 2px,
+		linear-gradient(var(--c), var(--c)) 0 100% / 2px 18px,
+		linear-gradient(var(--c), var(--c)) 100% 100% / 18px 2px,
+		linear-gradient(var(--c), var(--c)) 100% 100% / 2px 18px;
+	background-repeat: no-repeat;
+}
+.detection.unsure {
+	--c: var(--text-muted);
+	border-style: dashed;
+}
+.detection-label {
+	position: absolute;
+	top: -0.8rem;
+	left: -1px;
+	padding: 0.05rem 0.5rem;
+	font-size: 1rem;
+	font-weight: 700;
+	background: var(--c);
+	color: var(--on-accent);
+}
+.detection-label span,
+.detection-also {
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-size: 0.75rem;
+	font-weight: 400;
+}
+.detection-also {
+	display: inline-block;
+	margin-top: 0.6rem;
+	padding: 0 0.4rem;
+	border: 1px dashed var(--border-strong);
+	color: var(--text-muted);
+}
+html.dark .detection.unsure .detection-label {
+	color: var(--surface-base);
+}
+
+/* ---- Hobbies B: Platonic solids ---- */
+
+.solids {
+	display: grid;
+	gap: 1rem;
+}
+.solid {
+	display: grid;
+	grid-template-columns: 5.5rem minmax(0, 1fr);
+	gap: 0 1.1rem;
+	align-items: start;
+	padding: 1.1rem 1.25rem;
+	background: var(--surface-raised);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+}
+.solid svg {
+	width: 100%;
+	color: var(--text-accent);
+	overflow: visible;
+}
+@media (min-width: 768px) {
+	.solids {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+	.solid {
+		grid-column: span 2;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		align-items: start;
+	}
+	.solid svg {
+		width: 5.5rem;
+		margin-bottom: 0.75rem;
+	}
+	.solid:nth-child(-n + 2) {
+		grid-column: span 3;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+	}
+}
+
+/* ---- Hobbies C: a sentence with switches ---- */
+
+.sentence {
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+.sentence-line {
+	font-family: var(--font-heading);
+	font-variation-settings: var(--font-heading-settings, normal);
+	font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.1rem);
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: -0.01em;
+	max-width: 44rem;
+}
+.sentence label {
+	white-space: nowrap;
+	color: var(--text-accent);
+	cursor: pointer;
+	padding: 0 0.12em;
+	border-radius: 0.25em;
+	text-decoration: underline wavy;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+	text-underline-offset: 0.28em;
+	transition: background-color 150ms;
+}
+.sentence label:hover {
+	background: var(--accent-soft);
+}
+.sentence label:has(:checked) {
+	background: var(--text-accent);
+	color: var(--on-accent);
+	text-decoration: none;
+}
+.sentence label:has(:focus-visible) {
+	outline: 2px solid var(--text-accent);
+	outline-offset: 3px;
+}
+.sentence-panels {
+	display: grid;
+	margin-top: 1.25rem;
+	max-width: 38rem;
+	font-size: 1.1rem;
+}
+/* Stacked in one cell, so switching never moves the page. */
+.sentence-panels > * {
+	grid-area: 1 / 1;
+	visibility: hidden;
+}
+
+/* ---- CV ---- */
+
+.cv-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 1.1rem;
+	margin-top: 1.25rem;
+}
+.cv-section {
+	margin-top: 3rem;
+	scroll-margin-top: 5rem;
+}
+.cv-item {
+	padding: 1.1rem 0;
+	border-top: 1px solid var(--border-subtle);
+}
+.cv-item:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+.cv-head {
+	display: grid;
+	grid-template-columns: 3.25rem minmax(0, 1fr);
+	gap: 0 1rem;
+	align-items: center;
+}
+.cv-logo {
+	display: grid;
+	place-items: center;
+	width: 3.25rem;
+	height: 3.25rem;
+	padding: 0.35rem;
+	background: #fff;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-sm);
+}
+.cv-logo img {
+	max-width: 100%;
+	max-height: 100%;
+}
+.cv-title {
+	font-size: 1.12rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+.cv-bullets {
+	list-style: disc;
+	padding-left: 1.15rem;
+	margin-top: 0.7rem;
+	max-width: 46rem;
+}
+.cv-bullets li {
+	margin-top: 0.35rem;
+	line-height: 1.5;
+}
+.cv-bullets li::marker {
+	color: var(--rule);
+}
+.more > summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: 0.45rem;
+	padding: 0.15rem 0;
+	color: var(--text-accent);
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.more > summary::-webkit-details-marker {
+	display: none;
+}
+.more > summary::before {
+	content: '+';
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.more[open] > summary::before {
+	content: '−';
+}
+.more .when-open,
+.more[open] .when-closed {
+	display: none;
+}
+.more[open] .when-open {
+	display: inline;
+}
+.more > :not(summary) {
+	max-width: 46rem;
+}
+.skill-grid {
+	display: grid;
+	gap: 1.1rem 2rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.cv-button {
+	padding: 0.3rem 0.8rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--accent-soft-ink);
+	background: var(--accent-soft);
+	border-radius: var(--radius-full);
+	cursor: pointer;
+}
+
+/* A: section names in a left rail */
+@media (min-width: 900px) {
+	html[data-variant='a'] .cv-section {
+		display: grid;
+		grid-template-columns: 13rem minmax(0, 1fr);
+		gap: 0 2rem;
+		padding-top: 1.75rem;
+		border-top: 1px solid var(--border-strong);
+	}
+	html[data-variant='a'] .cv-section > h2 {
+		position: sticky;
+		top: 5.5rem;
+		align-self: start;
+	}
+}
+html[data-variant='a'] .cv-section > h2,
+html[data-variant='c'] .cv-section > h2 {
+	margin-bottom: 1rem;
+}
+/* B: panels on the lattice */
+html[data-variant='b'] .cv-section {
+	margin-top: 1.5rem;
+	padding: 1.5rem 1.25rem;
+	background: var(--surface-raised);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+}
+html[data-variant='b'] .cv-section > h2 {
+	margin-bottom: 1.1rem;
+}
+@media (min-width: 640px) {
+	html[data-variant='b'] .cv-section {
+		padding: 1.75rem 2rem;
+	}
+}
+/* C: one descent path through the whole CV */
+html[data-variant='c'] .cv-timeline {
+	margin-left: 0.35rem;
+	padding-left: 1.5rem;
+	border-left: 2px solid var(--border-strong);
+}
+html[data-variant='c'] .cv-timeline .cv-item {
+	position: relative;
+	border-top: 0;
+}
+html[data-variant='c'] .cv-timeline .cv-item::before {
+	content: '';
+	position: absolute;
+	left: calc(-1.5rem - 1px - 0.35rem);
+	top: 2.3rem;
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 50%;
+	background: var(--text-accent);
+	box-shadow: 0 0 0 4px var(--surface-base);
+}
+html[data-variant='c'] .cv-timeline .cv-item:first-child::before {
+	top: 1.2rem;
+}
+
+/* ---- B landing: text on panels, texture around it ---- */
+
+html[data-variant='b'] .panel {
+	padding: 1.75rem 1.5rem;
+	background: var(--surface-raised);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+}
+@media (min-width: 640px) {
+	html[data-variant='b'] .panel {
+		padding: 2.25rem 2.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.teaser img {
+		transition: none;
+	}
+}

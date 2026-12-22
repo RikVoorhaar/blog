@@ -1,14 +1,54 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import PostCard from './PostCard.astro';
+import PostFeature from './PostFeature.astro';
+import PostRow from './PostRow.astro';
+import { variant } from '../lib/design';
 
 interface Props {
 	posts: CollectionEntry<'blog'>[];
 }
 
 const { posts } = Astro.props;
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+const [latest, ...older] = posts;
 ---
 
-<div class="grid gap-6 py-8 px-4 sm:px-8 max-w-6xl mx-auto w-full" style="grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));">
-	{posts.map((post) => <PostCard post={post} />)}
-</div>
+{
+	variant === 'a' &&
+		years.map((year) => (
+			<section class="year-group">
+				<h2 class="section-title">{year}</h2>
+				<div>
+					{posts
+						.filter((p) => p.data.date.getUTCFullYear() === year)
+						.map((post) => (
+							<PostRow post={post} thumb />
+						))}
+				</div>
+			</section>
+		))
+}
+{
+	variant === 'b' && (
+		<div class="card-grid mt-8">
+			{posts.map((post) => (
+				<PostCard post={post} />
+			))}
+		</div>
+	)
+}
+{
+	variant === 'c' && (
+		<>
+			<div class="mt-8">
+				<PostFeature post={latest} />
+			</div>
+			<div class="mt-12 grid md:grid-cols-2 gap-x-10">
+				{older.map((post) => (
+					<PostRow post={post} thumb />
+				))}
+			</div>
+		</>
+	)
+}

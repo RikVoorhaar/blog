@@ -1,0 +1,34 @@
+---
+// Post image in a fixed 3:2 frame. Decorative: the post title is always next to it.
+import { Image } from 'astro:assets';
+
+interface Props {
+	file: string;
+	sizes?: string;
+	eager?: boolean;
+}
+
+const { file, sizes = '(max-width: 640px) 90vw, 22rem', eager = false } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>(
+	'../assets/teasers/*.{png,jpg,jpeg,webp}',
+	{ eager: true }
+);
+const meta = images[`../assets/teasers/${file}`]?.default;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<span class="teaser">
+	{
+		meta ? (
+			<Image
+				src={meta}
+				alt=""
+				loading={loading}
+				widths={[320, 640, 960].filter((w) => w < meta.width).concat(Math.min(meta.width, 1280))}
+				sizes={sizes}
+			/>
+		) : (
+			<img src={`/blog/teasers/original/${file}`} alt="" loading={loading} />
+		)
+	}
+</span>

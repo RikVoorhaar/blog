@@ -1,0 +1,22 @@
+---
+// Hobbies as object detections: a box, a class name and a confidence score.
+import hobbies from '../../data/hobbies';
+---
+
+<div class="detections">
+	{
+		hobbies.map((h) => (
+			<div class:list={['detection', { unsure: h.score < 0.5 }]}>
+				<h3 class="detection-label">
+					{h.title} <span aria-hidden="true">{h.score.toFixed(2)}</span>
+				</h3>
+				<p class="rich" set:html={h.text} />
+				{h.also && (
+					<span class="detection-also" aria-hidden="true">
+						{h.also.title} {h.also.score.toFixed(2)}
+					</span>
+				)}
+			</div>
+		))
+	}
+</div>

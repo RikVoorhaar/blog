@@ -4,8 +4,13 @@ import 'katex/dist/katex.min.css';
 import DarkMode from '../components/DarkMode.astro';
 import ExternalLinkIcon from '../components/ExternalLinkIcon.astro';
 
-// Preload the heading font weight to minimize CLS on first paint
-import headingFontWoff2 from '@fontsource/raleway/files/raleway-latin-700-normal.woff2?url';
+import { variant } from '../lib/design';
+// Preload the heading font to minimize CLS on first paint
+import fontA from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
+import fontB from '@fontsource/zilla-slab/files/zilla-slab-latin-700-normal.woff2?url';
+import fontC from '@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2?url';
+
+const headingFontWoff2 = { a: fontA, b: fontB, c: fontC }[variant];
 
 export interface Props {
 	title: string;
@@ -48,7 +53,7 @@ const recipesUrl = 'https://recipes.rikvoorhaar.com';
 const recipesTitle = 'recipes.rikvoorhaar.com';
 ---
 
-<html lang="en">
+<html lang="en" data-variant={variant} data-article={ogType === 'article' ? '' : undefined}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="/favicon.ico" />
@@ -99,7 +104,7 @@ const recipesTitle = 'recipes.rikvoorhaar.com';
 
 		<slot name="head" />
 	</head>
-	<body class="min-h-screen flex flex-col" style="background-color: var(--surface-base); color: var(--text-primary);">
+	<body class="min-h-screen flex flex-col">
 		<!-- Sticky glass header -->
 		<header
 			class="sticky top-0 z-40 border-b backdrop-blur-md"
@@ -111,14 +116,14 @@ const recipesTitle = 'recipes.rikvoorhaar.com';
 			-->
 			<div
 				id="header-row"
-				class="group max-w-6xl mx-auto flex items-center gap-4 sm:gap-6 px-4 sm:px-8 py-3 data-short-name:gap-2"
+				class="group max-w-5xl mx-auto flex items-center gap-4 sm:gap-6 px-4 sm:px-8 py-3 data-short-name:gap-2"
 			>
 				<!-- Brand -->
 				<a
 					href="/"
 					aria-label="Rik Voorhaar"
-					class="font-extrabold text-lg tracking-tight whitespace-nowrap transition-colors duration-150 flex-shrink-0"
-					style="color: var(--text-accent);"
+					class="font-bold text-lg tracking-tight whitespace-nowrap flex-shrink-0"
+					style="font-family: var(--font-heading); font-variation-settings: var(--font-heading-settings, normal); color: var(--text-accent);"
 				>
 					<span class="group-data-short-name:hidden">Rik Voorhaar</span>
 					<span class="hidden group-data-short-name:inline">Rik</span>
@@ -135,8 +140,8 @@ const recipesTitle = 'recipes.rikvoorhaar.com';
 							<a
 								href={link.href}
 								class:list={[
-									'nav-link px-2 py-1 text-sm font-medium rounded transition-all duration-200',
-									'hover:text-(--text-accent) hover:scale-115',
+									'nav-link px-2 py-1 text-sm font-medium rounded transition-colors duration-150',
+									'hover:text-(--text-accent)',
 								]}
 								style={active
 									? `color: var(--text-accent);`
@@ -150,7 +155,7 @@ const recipesTitle = 'recipes.rikvoorhaar.com';
 					<a
 						href={recipesUrl}
 						title={recipesTitle}
-						class="nav-link inline-flex items-center gap-1 whitespace-nowrap px-2 py-1 text-sm font-medium rounded transition-all duration-200 hover:text-(--text-accent) hover:scale-115"
+						class="nav-link inline-flex items-center gap-1 whitespace-nowrap px-2 py-1 text-sm font-medium rounded transition-colors duration-150 hover:text-(--text-accent)"
 						style="color: var(--text-muted);"
 					>
 						<!-- CookingPot icon, only shown when there is no room for the label -->
@@ -219,7 +224,7 @@ const recipesTitle = 'recipes.rikvoorhaar.com';
 			class="border-t mt-auto"
 			style="background-color: var(--surface-raised); border-color: var(--border-subtle);"
 		>
-			<div class="max-w-6xl mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center gap-4 text-sm">
+			<div class="max-w-5xl mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center gap-4 text-sm">
 				<!-- Copyright -->
 				<p style="color: var(--text-muted);">
 					Rik Voorhaar &copy; {new Date().getFullYear()}

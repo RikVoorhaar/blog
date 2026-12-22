@@ -1,0 +1,66 @@
+---
+// Five hobbies, five Platonic solids. They turn while you point at them.
+import hobbies from '../../data/hobbies';
+import { project, restAngle, solid } from '../../lib/solids';
+---
+
+<div class="solids">
+	{
+		hobbies.map((h) => (
+			<div class="solid" data-solid={h.solid}>
+				<svg viewBox="-1.08 -1.08 2.16 2.16" aria-hidden="true" stroke="currentColor" stroke-linecap="round">
+					{project(solid(h.solid), restAngle).map((l) => (
+						<line
+							x1={l.x1.toFixed(3)}
+							y1={l.y1.toFixed(3)}
+							x2={l.x2.toFixed(3)}
+							y2={l.y2.toFixed(3)}
+							stroke-width={(0.03 + 0.045 * l.depth).toFixed(3)}
+							stroke-opacity={(0.3 + 0.7 * l.depth).toFixed(2)}
+						/>
+					))}
+				</svg>
+				<div>
+					<h3 class="font-bold text-lg">{h.title}</h3>
+					<p class="rich mt-1" set:html={h.text} />
+				</div>
+			</div>
+		))
+	}
+</div>
+
+<script>
+	import { project, restAngle, solid } from '../../lib/solids';
+
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<HTMLElement>('.solid[data-solid]').forEach((card) => {
+		const shape = solid(card.dataset.solid!);
+		const lines = card.querySelectorAll('line');
+		let angle = restAngle;
+		let frame = 0;
+		let last = 0;
+
+		const turn = (now: number) => {
+			angle += Math.min(now - last, 50) * 0.0011;
+			last = now;
+			project(shape, angle).forEach((l, i) => {
+				const line = lines[i];
+				line.setAttribute('x1', l.x1.toFixed(3));
+				line.setAttribute('y1', l.y1.toFixed(3));
+				line.setAttribute('x2', l.x2.toFixed(3));
+				line.setAttribute('y2', l.y2.toFixed(3));
+				line.setAttribute('stroke-width', (0.03 + 0.045 * l.depth).toFixed(3));
+				line.setAttribute('stroke-opacity', (0.3 + 0.7 * l.depth).toFixed(2));
+			});
+			frame = requestAnimationFrame(turn);
+		};
+		card.addEventListener('pointerenter', () => {
+			if (still.matches) return;
+			cancelAnimationFrame(frame);
+			last = performance.now();
+			frame = requestAnimationFrame(turn);
+		});
+		card.addEventListener('pointerleave', () => cancelAnimationFrame(frame));
+	});
+</script>
