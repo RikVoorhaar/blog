@@ -18,7 +18,7 @@ html {
 	--accent-soft-ink: #f0b888;
 	--texture: url('../assets/backgrounds/lattice.svg');
 	--texture-size: 1056px;
-	--texture-ink: rgb(236 178 130 / 0.13);
+	--texture-ink: rgb(236 178 130 / 0.075);
 }
 html.light {
 	--surface-base: #efebe5;
@@ -65,10 +65,10 @@ body::before {
 html[data-article] {
 	--texture-fade: linear-gradient(
 		90deg,
-		#000 calc(50% - 38rem),
-		transparent calc(50% - 28rem),
-		transparent calc(50% + 28rem),
-		#000 calc(50% + 38rem)
+		#000 calc(50% - 46rem),
+		transparent calc(50% - 33rem),
+		transparent calc(50% + 33rem),
+		#000 calc(50% + 46rem)
 	);
 }
 
